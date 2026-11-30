@@ -1,0 +1,8 @@
+# Dependências do Cadastro de Pessoas
+PyMySQL==1.2.4
+
+# Ferramentas de qualidade
+pylint==4.1.3
+pytest==9.2.0
+pre-commit==4.7.0
+radon==6.0.1

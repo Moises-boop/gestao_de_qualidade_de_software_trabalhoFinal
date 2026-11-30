@@ -46,13 +46,13 @@ Execute os comandos a partir da raiz do projeto.
 
    No Windows, ative com `.venv\Scripts\activate`.
 
-2. Instale as ferramentas de qualidade:
+2. Instale as dependências e as ferramentas de qualidade, listadas com as versões no `requirements.txt`:
 
    ```bash
-   pip install pylint pytest pre-commit pymysql
+   pip install -r requirements.txt
    ```
 
-3. Instale o hook do pre-commit, que roda o Pylint e o PyTest antes de cada commit:
+3. Instale o hook do pre-commit, que roda o Pylint, o PyTest e o Radon antes de cada commit:
 
    ```bash
    pre-commit install
@@ -95,7 +95,16 @@ Os comandos abaixo devem ser executados a partir da raiz do projeto.
    pytest
    ```
 
-3. Execute o programa e teste as opções do menu afetadas pela alteração:
+3. Meça a complexidade ciclomática e o índice de manutenibilidade com o Radon:
+
+   ```bash
+   radon cc src -s -a
+   radon mi src -s
+   ```
+
+   Funções e métodos devem permanecer nas faixas **A** ou **B** de complexidade. Se o Radon apontar um bloco em **C** ou pior, refatore-o (por exemplo, dividindo-o em funções menores) antes de commitar. O hook do pre-commit lista esses blocos ao final de cada commit.
+
+4. Execute o programa e teste as opções do menu afetadas pela alteração:
 
    ```bash
    cd src
@@ -104,7 +113,7 @@ Os comandos abaixo devem ser executados a partir da raiz do projeto.
 
    Para testar com o MySQL, execute `CADASTRO_REPOSITORIO=mysql python main.py`.
 
-Commits que não passam no Pylint ou nos testes são bloqueados pelo pre-commit. Mantenha o ambiente virtual ativado ao commitar, para que o hook encontre o Pylint e o PyTest.
+Commits que não passam no Pylint ou nos testes são bloqueados pelo pre-commit. O Radon é apenas informativo: o hook não bloqueia o commit, mas exibe os blocos com complexidade C ou pior. Mantenha o ambiente virtual ativado ao commitar, para que o hook encontre o Pylint e o PyTest.
 
 ## Testes
 

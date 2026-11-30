@@ -58,9 +58,10 @@ Execute os comandos a partir da raiz do projeto.
    pre-commit install
    ```
 
-4. (Opcional) Suba o MySQL com o Docker Compose, para usar o repositório MySQL e rodar os testes de integração:
+4. (Opcional) Suba o MySQL com o Docker Compose, para usar o repositório MySQL e rodar os testes de integração. A senha do root fica no arquivo `infra/.env`, que não é versionado; crie-o a partir do modelo e troque a senha:
 
    ```bash
+   cp infra/.env.example infra/.env
    docker compose -f infra/compose.yaml up -d
    ```
 
@@ -72,11 +73,11 @@ Execute os comandos a partir da raiz do projeto.
    | `MYSQL_HOST` | `127.0.0.1` | Endereço do servidor. |
    | `MYSQL_PORT` | `3307` | Porta do servidor. |
    | `MYSQL_USER` | `root` | Usuário. |
-   | `MYSQL_PASSWORD` | (vazio) | Senha (no compose, a do `MYSQL_ROOT_PASSWORD`). |
+   | `MYSQL_PASSWORD` | (vazio) | Senha (no compose, a do `MYSQL_ROOT_PASSWORD` em `infra/.env`). |
    | `MYSQL_DATABASE` | `cadastro_pessoas` | Banco, criado junto com a tabela se não existir. |
 
    ```bash
-   export MYSQL_PASSWORD=<senha do compose>
+   export MYSQL_PASSWORD=<senha definida em infra/.env>
    ```
 
 ## Antes de commitar

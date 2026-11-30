@@ -1,4 +1,6 @@
-# Padronizações de nomenclaturas e boas práticas para a concepção deste software
+# Guia de contribuição
+
+Padrões de nomenclatura, organização e fluxo de trabalho adotados no Cadastro de Pessoas.
 
 ## Nomenclatura e estilo
 
@@ -14,7 +16,7 @@
 
 ## Organização do código
 
-O código fica na pasta `src`, os testes na pasta `tests`, a documentação na pasta `documentos`, e o código é dividido em camadas:
+O código fica na pasta `src`, os testes na pasta `tests`, a infraestrutura (Docker Compose) na pasta `infra`, o checklist de inspeção na pasta `documentos`, e o código é dividido em camadas:
 
 - `pessoa.py`: classe `Pessoa`, que guarda os dados de uma pessoa (atributos privados, acessados por *getters* e *setters*).
 - `cadastro.py`: classe `CadastroPessoa`, com os serviços (casos de uso) do sistema, como cadastrar, buscar, listar, alterar e analisar pessoas.
@@ -135,3 +137,32 @@ Commits que não passam no Pylint ou nos testes são bloqueados pelo pre-commit.
   - `test`: criação ou alteração de testes.
   - `docs`: documentação e docstrings.
   - `chore`: configuração e ferramentas.
+
+## Pull Requests
+
+Toda alteração chega à `main` por Pull Request, inclusive as de outros colaboradores.
+
+1. Colaboradores externos fazem um *fork* do repositório; quem tem acesso pode criar a branch no próprio repositório.
+2. Crie a branch a partir da `main` atualizada:
+
+   ```bash
+   git switch main
+   git pull origin main
+   git switch -c tipo/descricao
+   ```
+
+3. Faça commits pequenos e com mensagens no padrão acima. O pre-commit precisa passar em todos eles.
+4. Envie a branch e abra o Pull Request para a `main`:
+
+   ```bash
+   git push -u origin tipo/descricao
+   ```
+
+5. No Pull Request, descreva o que foi alterado, por quê e como testar.
+6. Antes da integração, o Pull Request deve:
+   - passar no Pylint sem avisos e em todos os testes do PyTest;
+   - não ter blocos com complexidade C ou pior no Radon;
+   - ter testes para os novos casos de uso;
+   - ter a documentação (README e CONTRIBUTING) atualizada, se a mudança afetar instalação, uso ou padrões.
+7. O responsável pelo repositório revisa a alteração, comenta o que precisa ser ajustado e, quando aprovada, integra o Pull Request com *merge commit*, preservando o histórico da branch.
+8. Se a `main` mudar enquanto o Pull Request estiver aberto, atualize a branch com `git pull origin main` e resolva os conflitos antes da integração.
